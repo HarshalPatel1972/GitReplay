@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RepoIcon, ArrowRightIcon } from '@primer/octicons-react';
+import { ArrowRightIcon } from '@primer/octicons-react';
 import Header from '../components/Header';
 import { parseGitHubUrl } from '../utils/url';
 import './Landing.css';
@@ -27,9 +27,6 @@ export default function Landing() {
       <Header />
 
       <main className="landing-main">
-
-        {/* Logo */}
-        <div className="landing-logo"><RepoIcon size={48} /></div>
 
         {/* Heading */}
         <h1 className="landing-title">GitReplay</h1>
