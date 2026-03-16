@@ -98,18 +98,6 @@ export default function RepoView() {
     }, 300);
   }
 
-  function handlePreviewError(result) {
-    if (result.error === 'framework') {
-      setError(
-        `This repo uses ${result.framework}. GitReplay previews static HTML repos. ` +
-        `Try a portfolio or landing page repo.`
-      );
-    } else if (result.error === 'no-html') {
-      setError('No HTML files found in this repository at this commit.');
-    }
-    setLoadingPreview(false);
-  }
-
   // Keyboard navigation
   useEffect(() => {
     function onKeyDown(e) {
