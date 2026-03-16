@@ -2,11 +2,12 @@
 import { useState } from 'react';
 import { ShareIcon, ArrowLeftIcon, ArrowRightIcon } from '@primer/octicons-react';
 import { formatDate, getShortSha } from '../utils/url';
-import LoadingState from './LoadingState';
-import ErrorState from './ErrorState';
 import './PreviewPanel.css';
 
-const PROXY = 'https://gitreplay-preview.YOUR-SUBDOMAIN.workers.dev';
+// For local development, run `cd worker && npx wrangler dev` and use this URL:
+const PROXY = 'http://localhost:8787';
+// For production, replace with your deployed Worker URL:
+// const PROXY = 'https://gitreplay-preview.YOUR-SUBDOMAIN.workers.dev';
 
 export default function PreviewPanel({
   loading,
@@ -23,7 +24,7 @@ export default function PreviewPanel({
   const [shareText, setShareText] = useState('Share');
 
   const previewUrl = currentSha
-    ? ${PROXY}////index.html
+    ? `${PROXY}/${owner}/${repo}/${currentSha}/index.html`
     : null;
 
   async function handleShare() {
@@ -37,19 +38,29 @@ export default function PreviewPanel({
 
       {/* Preview area */}
       <div className="preview-area">
+        {!currentSha && !loading && !error && (
+          <div className="preview-empty">
+            <ArrowLeftIcon size={48} className="preview-empty-icon" />
+            <div className="preview-empty-text">Select a commit to preview</div>
+            <div className="preview-empty-subtext">← Choose from the commit history</div>
+          </div>
+        )}
+
         {loading && (
-          <div className="preview-overlay">
-            <LoadingState message="Loading and rendering assets..." />
+          <div className="preview-loading">
+            <div className="preview-loading-spinner"></div>
+            <div className="preview-loading-text">Loading and rendering assets...</div>
           </div>
         )}
 
         {error && !loading && (
-          <div className="preview-overlay">
-            <ErrorState error={error} />
+          <div className="preview-error">
+            <div className="preview-error-title">Error loading preview</div>
+            <div className="preview-error-message">{error}</div>
           </div>
         )}
 
-        {previewUrl && (
+        {previewUrl && !loading && !error && (
           <iframe
             key={previewUrl}
             src={previewUrl}
@@ -75,7 +86,7 @@ export default function PreviewPanel({
             <span className="preview-bar-message">
               {commit.commit.message.split('\n')[0]}
             </span>
-            <span className="preview-bar-meta">
+            <span className="preview-bar-sha">
               {getShortSha(commit.sha)} ·{' '}
               {formatDate(commit.commit.author.date)}
             </span>
