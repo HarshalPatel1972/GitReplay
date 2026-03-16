@@ -70,7 +70,7 @@ export default function PreviewPanel({
           ref={iframeRef}
           className="preview-iframe"
           title="Website preview"
-          sandbox="allow-scripts allow-same-origin allow-forms"
+          sandbox="allow-scripts allow-forms allow-popups"
           referrerPolicy="no-referrer"
           onLoad={(e) => {
             if (e.target.classList) {
