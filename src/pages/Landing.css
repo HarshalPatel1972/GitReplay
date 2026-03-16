@@ -1,0 +1,119 @@
+// pages/Landing.css
+.landing {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.landing-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+}
+
+.landing-logo {
+  font-size: 48px;
+  color: var(--gr-amber);
+  line-height: 1;
+}
+
+.landing-title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 400;
+  color: var(--gr-text);
+  letter-spacing: -0.02em;
+}
+
+.landing-subtitle {
+  font-size: 16px;
+  color: var(--gr-text-mid);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.landing-form {
+  width: 100%;
+  max-width: 460px;
+  margin-top: 8px;
+}
+
+.landing-input-wrapper {
+  display: flex;
+  border: 1px solid var(--gr-border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--gr-surface);
+  transition: border-color var(--t-fast);
+}
+
+.landing-input-wrapper:focus-within {
+  border-color: var(--gr-amber);
+  box-shadow: 0 0 0 3px var(--gr-amber-subtle);
+}
+
+.landing-input {
+  flex: 1;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--gr-text);
+  font-size: 14px;
+}
+
+.landing-input::placeholder {
+  color: var(--gr-text-dim);
+}
+
+.landing-btn {
+  padding: 12px 20px;
+  background: var(--gr-amber);
+  border: none;
+  color: white;
+  font-size: 18px;
+  transition: background var(--t-fast);
+}
+
+.landing-btn:hover {
+  background: var(--gr-amber-soft);
+}
+
+.landing-error {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--gr-danger);
+  padding-left: 4px;
+}
+
+.landing-examples {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.landing-examples-label {
+  font-size: 12px;
+  color: var(--gr-text-dim);
+}
+
+.landing-example-btn {
+  background: none;
+  border: 1px solid var(--gr-border);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--gr-text-mid);
+  transition: all var(--t-fast);
+}
+
+.landing-example-btn:hover {
+  border-color: var(--gr-amber);
+  color: var(--gr-amber);
+  background: var(--gr-amber-subtle);
+}
