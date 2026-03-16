@@ -1,0 +1,55 @@
+.header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  background: var(--gr-surface);
+  border-bottom: 1px solid var(--gr-border);
+  flex-shrink: 0;
+  gap: 16px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.header-logo-mark {
+  font-size: 20px;
+  color: var(--gr-amber);
+}
+
+.header-logo-text {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--gr-text);
+  font-weight: 400;
+}
+
+.header-repo {
+  flex: 1;
+  font-size: 13px;
+  color: var(--gr-text-mid);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-repo-owner {
+  color: var(--gr-text-dim);
+}
+
+.header-repo-name {
+  color: var(--gr-text-mid);
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
