@@ -1,79 +1,66 @@
 .header {
-  height: 52px;
+  height: 48px;
+  background: var(--c-header-bg);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
   display: flex;
   align-items: center;
-  padding: 0 20px;
-  background: var(--gr-surface);
-  border-bottom: 1px solid var(--gr-border);
-  flex-shrink: 0;
+  padding: 0 16px;
   gap: 16px;
 }
 
-.header-logo {
+.header-logo-mark {
+  color: var(--c-header-logo);
   display: flex;
   align-items: center;
   gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
-  flex-shrink: 0;
 }
 
-.header-logo-mark {
-  font-size: 20px;
-  color: var(--gr-accent);
+.header-logo-mark svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--c-header-logo);
 }
 
-.header-logo-text {
-  font-family: var(--font-ui);
-  font-size: 18px;
-  color: var(--gr-text);
-  font-weight: 400;
-}
-
-.header-repo {
+.header-repo-info {
   flex: 1;
-  font-size: 13px;
-  color: var(--gr-text-mid);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 14px;
+  color: rgba(240,246,252,0.7);
 }
 
-.header-repo-owner {
-  color: var(--gr-text-dim);
+.header-repo-info span.owner {
+  color: rgba(240,246,252,0.5);
 }
 
-.header-repo-name {
-  color: var(--gr-text-mid);
-  font-weight: 500;
+.header-repo-info span.repo {
+  color: rgba(240,246,252,0.9);
+  font-weight: 600;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
 }
 
-.rate-limit-warning {
-  font-size: 12px;
-  color: var(--gr-danger);
-  margin-right: 8px;
-  font-weight: 500;
-}
-
-.header-token-btn {
-  background: none;
-  border: none;
-  font-size: 16px;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: var(--r-pill);
+/* Theme toggle — small icon button in header */
+.header-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-md);
+  color: rgba(240,246,252,0.7);
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background var(--t-fast);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast);
 }
 
-.header-token-btn:hover {
-  background: var(--gr-border-soft);
+.header-btn:hover {
+  background: rgba(255,255,255,0.15);
+  color: #f0f6fc;
 }
