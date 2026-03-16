@@ -1,0 +1,12 @@
+.repo-view {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.repo-view-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
