@@ -42,7 +42,7 @@ export default function PreviewPanel({
       <div className="preview-area">
         {loading && (
           <div className="preview-overlay">
-            <LoadingState message="Loading version..." />
+            <LoadingState message="Loading and rendering assets..." />
           </div>
         )}
 

@@ -48,43 +48,100 @@ export function detectRepoType(tree) {
   return { type: 'static', name: null };
 }
 
-// Resolve all relative asset URLs in HTML
-export function resolveAssets(html, owner, repo, sha) {
+// Replace all relative asset URLs in HTML
+export async function resolveAndInlineAssets(html, owner, repo, sha) {
   const base = `https://raw.githubusercontent.com/${owner}/${repo}/${sha}`;
 
-  // Inject base tag after <head> opening
-  const baseTag = `<base href="${base}/">`;
+  // Step 1 — Inline all CSS <link> tags
+  const cssLinkRegex = /<link[^>]+rel=["']stylesheet["'][^>]*href=["']([^"']+)["'][^>]*>/gi;
+  const cssMatches = [...html.matchAll(cssLinkRegex)];
 
-  if (html.includes('<head>')) {
-    html = html.replace('<head>', `<head>\n  ${baseTag}`);
-  } else if (/<head[\s>]/i.test(html)) {
-    html = html.replace(/(<head[^>]*>)/i, `$1\n  ${baseTag}`);
-  } else {
-    html = `<head>${baseTag}</head>\n` + html;
+  for (const match of cssMatches) {
+    const href = match[1];
+    if (href.startsWith('http') || href.startsWith('//') || href.startsWith('data:')) continue;
+
+    try {
+      const cssUrl = `${base}/${href.replace(/^\//, '')}`;
+      const response = await fetch(cssUrl);
+      const cssText = await response.text();
+
+      // Also resolve url() inside CSS (for background images fonts etc)
+      const resolvedCss = cssText.replace(
+        /url\(["']?(?!https?:\/\/|\/\/|data:)([^"')]+)["']?\)/gi,
+        (_, path) => {
+          const dir = href.includes('/') ? href.substring(0, href.lastIndexOf('/') + 1) : '';
+          return `url('${base}/${dir}${path}')`;
+        }
+      );
+
+      html = html.replace(match[0], `<style>${resolvedCss}</style>`);
+    } catch (e) {
+      // If CSS fails to fetch — remove the broken link tag silently
+      html = html.replace(match[0], `<!-- CSS failed to load: ${href} -->`);
+    }
   }
 
-  // Replace relative CSS href
-  html = html.replace(
-    /(<link[^>]+href=["'])(?!https?:\/\/|\/\/|data:|#)([^"']+)(["'])/gi,
-    (_, before, path, after) => `${before}${base}/${path}${after}`
-  );
+  // Also handle <link href="..."> that comes before rel="stylesheet"
+  const cssLinkRegex2 = /<link[^>]+href=["']([^"']+)["'][^>]*rel=["']stylesheet["'][^>]*>/gi;
+  const cssMatches2 = [...html.matchAll(cssLinkRegex2)];
 
-  // Replace relative script src
-  html = html.replace(
-    /(<script[^>]+src=["'])(?!https?:\/\/|\/\/|data:)([^"']+)(["'])/gi,
-    (_, before, path, after) => `${before}${base}/${path}${after}`
-  );
+  for (const match of cssMatches2) {
+    const href = match[1];
+    if (href.startsWith('http') || href.startsWith('//') || href.startsWith('data:')) continue;
 
-  // Replace relative img src
+    try {
+      const cssUrl = `${base}/${href.replace(/^\//, '')}`;
+      const response = await fetch(cssUrl);
+      const cssText = await response.text();
+      const resolvedCss = cssText.replace(
+        /url\(["']?(?!https?:\/\/|\/\/|data:)([^"')]+)["']?\)/gi,
+        (_, path) => {
+          const dir = href.includes('/') ? href.substring(0, href.lastIndexOf('/') + 1) : '';
+          return `url('${base}/${dir}${path}')`;
+        }
+      );
+      html = html.replace(match[0], `<style>${resolvedCss}</style>`);
+    } catch (e) {
+      html = html.replace(match[0], `<!-- CSS failed to load: ${href} -->`);
+    }
+  }
+
+  // Step 2 — Inline all external <script src="..."> tags
+  const scriptRegex = /<script[^>]+src=["']([^"']+)["'][^>]*><\/script>/gi;
+  const scriptMatches = [...html.matchAll(scriptRegex)];
+
+  for (const match of scriptMatches) {
+    const src = match[1];
+    if (src.startsWith('http') || src.startsWith('//') || src.startsWith('data:')) continue;
+
+    try {
+      const jsUrl = `${base}/${src.replace(/^\//, '')}`;
+      const response = await fetch(jsUrl);
+      const jsText = await response.text();
+      html = html.replace(match[0], `<script>${jsText}</script>`);
+    } catch (e) {
+      html = html.replace(match[0], `<!-- JS failed to load: ${src} -->`);
+    }
+  }
+
+  // Step 3 — Replace relative image src with absolute raw GitHub URLs
+  // Images don't have MIME type issues — absolute URLs work fine
   html = html.replace(
     /(<img[^>]+src=["'])(?!https?:\/\/|\/\/|data:)([^"']+)(["'])/gi,
-    (_, before, path, after) => `${before}${base}/${path}${after}`
+    (_, before, path, after) => `${before}${base}/${path.replace(/^\//, '')}${after}`
   );
 
-  // Replace CSS background url()
+  // Step 4 — Replace any remaining relative href on anchor tags
+  // Don't resolve these to raw URLs — just make them open in new tab
   html = html.replace(
-    /url\(["']?(?!https?:\/\/|\/\/|data:|#)([^"')]+)["']?\)/gi,
-    (_, path) => `url('${base}/${path}')`
+    /(<a[^>]+href=["'])(?!https?:\/\/|\/\/|#|mailto:|data:)([^"']+)(["'])/gi,
+    (_, before, path, after) => `${before}#${after} target="_blank"`
+  );
+
+  // Step 5 — Replace any video/audio sources
+  html = html.replace(
+    /(<source[^>]+src=["'])(?!https?:\/\/|\/\/|data:)([^"']+)(["'])/gi,
+    (_, before, path, after) => `${before}${base}/${path.replace(/^\//, '')}${after}`
   );
 
   return html;
@@ -116,7 +173,7 @@ export async function renderAtCommit(owner, repo, sha) {
   const html = await getRawFile(owner, repo, sha, entryPoint);
 
   // Resolve assets
-  const resolvedHtml = resolveAssets(html, owner, repo, sha);
+  const resolvedHtml = await resolveAndInlineAssets(html, owner, repo, sha);
 
   const result = { html: resolvedHtml, entryPoint };
   setCached(cacheKey, result);
