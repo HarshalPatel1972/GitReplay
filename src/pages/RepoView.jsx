@@ -5,7 +5,6 @@ import CommitSidebar from '../components/CommitSidebar';
 import PreviewPanel from '../components/PreviewPanel';
 import { getRepoInfo, getCommits } from '../utils/github';
 import { getCached, setCached } from '../utils/cache';
-import { renderAtCommit } from '../utils/render';
 import './RepoView.css';
 
 export default function RepoView() {
@@ -67,22 +66,11 @@ export default function RepoView() {
 
   async function loadPreview(commitSha) {
     setLoadingPreview(true);
-    setPreviewHtml('');
-
-    try {
-      const result = await renderAtCommit(owner, repo, commitSha);
-
-      if (result.error) {
-        handlePreviewError(result);
-        return;
-      }
-
-      setPreviewHtml(result.html);
-    } catch (err) {
-      setError(err.message);
-    } finally {
+    // Loading is faked here just to give a snappy UI feel 
+    // since the iframe and proxy handle the actual loading natively now
+    setTimeout(() => {
       setLoadingPreview(false);
-    }
+    }, 300);
   }
 
   function handlePreviewError(result) {
