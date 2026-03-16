@@ -96,6 +96,19 @@ export default function RepoView({ initialSha }) {
     setPage(next);
   }
 
+  // Keyboard navigation
+  useEffect(() => {
+    function onKey(e) {
+      if (e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowUp'   || e.key === 'ArrowLeft')
+        navigate(-1);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight')
+        navigate(1);
+    }
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [commits, selectedSha]);
+
   function navigate(dir) {
     const idx = commits.findIndex(c => c.sha === selectedSha);
     const next = idx + dir;
