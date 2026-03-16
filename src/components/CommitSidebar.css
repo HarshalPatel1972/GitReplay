@@ -34,6 +34,18 @@
   padding: 1px 8px;
 }
 
+.keyboard-hint {
+  padding: 12px;
+  margin: 12px;
+  font-size: 12px;
+  background: var(--gr-amber-subtle);
+  color: var(--gr-amber);
+  border: 1px solid var(--gr-amber);
+  border-radius: var(--r-sm);
+  text-align: center;
+  flex-shrink: 0;
+}
+
 .commit-sidebar-list {
   flex: 1;
   overflow-y: auto;

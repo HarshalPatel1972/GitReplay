@@ -21,6 +21,9 @@ export default function PreviewPanel({
 
   useEffect(() => {
     if (iframeRef.current && html) {
+      if (iframeRef.current.classList) {
+        iframeRef.current.classList.add('loading');
+      }
       injectIntoIframe(iframeRef.current, html);
     }
   }, [html]);
@@ -50,10 +53,14 @@ export default function PreviewPanel({
 
         <iframe
           ref={iframeRef}
-          className={`preview-iframe ${loading ? 'loading' : ''}`}
+          className="preview-iframe"
           title="Website preview"
           sandbox="allow-scripts allow-same-origin"
-          onLoad={(e) => e.target.classList.remove('loading')}
+          onLoad={(e) => {
+            if (e.target.classList) {
+              e.target.classList.remove('loading');
+            }
+          }}
         />
       </div>
 
