@@ -1,56 +1,87 @@
-/* styles/design-system.css */
 :root {
-  /* GitHub Light mode (default) */
-  --gr-bg:          #ffffff;   /* GitHub page background */
-  --gr-surface:     #f6f8fa;   /* GitHub gray surface */
-  --gr-raised:      #eaeef2;   /* GitHub raised elements */
-  --gr-border:      #d0d7de;   /* GitHub border color */
-  --gr-border-soft: rgba(0,0,0,0.06); /* Keeping a soft border if used */
+  /* Light mode */
+  --c-canvas:        #ffffff;
+  --c-canvas-subtle: #f6f8fa;
+  --c-canvas-inset:  #f0f6fc;
+  --c-border:        #d0d7de;
+  --c-border-muted:  #d8dee4;
 
-  --gr-text:        #1f2328;   /* GitHub primary text */
-  --gr-text-mid:    #636c76;   /* GitHub secondary text */
-  --gr-text-dim:    #9198a1;   /* GitHub muted text */
-  
-  --gr-accent:      #0969da;   /* GitHub blue   links, buttons */
-  --gr-accent-soft: #dbeafe;   /* GitHub blue subtle */
-  --gr-success:     #1a7f37;   /* GitHub green */
-  --gr-danger:      #d1242f;   /* GitHub red */
-  --gr-attention:   #9a6700;   /* GitHub yellow/amber */
+  --c-text-primary:  #1f2328;
+  --c-text-secondary:#636c76;
+  --c-text-disabled: #8c959f;
+  --c-text-link:     #0969da;
 
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --c-accent-fg:     #0969da;
+  --c-accent-subtle: #ddf4ff;
+  --c-accent-emphasis: #0969da;
 
-  --r-sm:   3px;
-  --r-md:   6px;
-  --r-lg:   8px;
-  --r-xl:  12px;
-  --r-pill: 999px;
+  --c-success-fg:    #1a7f37;
+  --c-danger-fg:     #d1242f;
+  --c-attention-fg:  #9a6700;
 
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+  --c-btn-bg:        #f6f8fa;
+  --c-btn-border:    rgba(31,35,40,0.15);
+  --c-btn-hover-bg:  #f3f4f6;
+  --c-btn-primary-bg: #1f883d;
+  --c-btn-primary-hover: #1a7f37;
 
-  --t-fast:   120ms ease;
-  --t-normal: 200ms ease;
+  --c-header-bg:     #1f2328;
+  --c-header-text:   #f0f6fc;
+  --c-header-logo:   #f0f6fc;
+
+  --c-sidebar-bg:    #f6f8fa;
+  --c-item-hover:    #f3f4f6;
+  --c-item-active-bg: #ddf4ff;
+  --c-item-active-border: #0969da;
+
+  /* Typography */
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+             Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+               "Liberation Mono", monospace;
+
+  /* Sizing */
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-lg: 8px;
+
+  /* Transitions — GitHub uses fast transitions */
+  --t-fast: 80ms ease;
+  --t-normal: 160ms ease;
 }
 
-/* GitHub Dark mode */
 [data-theme="dark"] {
-  --gr-bg:          #0d1117;   /* GitHub dark background */
-  --gr-surface:     #161b22;   /* GitHub dark surface */
-  --gr-raised:      #21262d;   /* GitHub dark raised */
-  --gr-border:      #30363d;   /* GitHub dark border */
-  --gr-border-soft: rgba(255,255,255,0.06);
+  --c-canvas:        #0d1117;
+  --c-canvas-subtle: #161b22;
+  --c-canvas-inset:  #010409;
+  --c-border:        #30363d;
+  --c-border-muted:  #21262d;
 
-  --gr-text:        #e6edf3;   /* GitHub dark primary text */
-  --gr-text-mid:    #8d96a0;   /* GitHub dark secondary */
-  --gr-text-dim:    #484f58;   /* GitHub dark muted */
-  
-  --gr-accent:      #2f81f7;   /* GitHub dark blue */
-  --gr-accent-soft: #121d2f;   /* GitHub dark blue subtle */
-  --gr-success:     #3fb950;   /* GitHub dark green */
-  --gr-danger:      #f85149;   /* GitHub dark red */
-  --gr-attention:   #d29922;   /* GitHub dark amber */
+  --c-text-primary:  #e6edf3;
+  --c-text-secondary:#8d96a0;
+  --c-text-disabled: #484f58;
+  --c-text-link:     #2f81f7;
 
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --c-accent-fg:     #2f81f7;
+  --c-accent-subtle: #121d2f;
+  --c-accent-emphasis: #1f6feb;
+
+  --c-success-fg:    #3fb950;
+  --c-danger-fg:     #f85149;
+  --c-attention-fg:  #d29922;
+
+  --c-btn-bg:        #21262d;
+  --c-btn-border:    rgba(240,246,252,0.1);
+  --c-btn-hover-bg:  #30363d;
+  --c-btn-primary-bg: #238636;
+  --c-btn-primary-hover: #2ea043;
+
+  --c-header-bg:     #161b22;
+  --c-header-text:   #e6edf3;
+  --c-header-logo:   #e6edf3;
+
+  --c-sidebar-bg:    #0d1117;
+  --c-item-hover:    #161b22;
+  --c-item-active-bg: #121d2f;
+  --c-item-active-border: #2f81f7;
 }
