@@ -24,14 +24,14 @@ export default {
     const filePath = parts.slice(3).join('/') || 'index.html';
 
     // Build raw GitHub URL
-    const rawUrl = https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${filePath};
+    const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${filePath}`;
 
     try {
       const response = await fetch(rawUrl);
 
       // If file not found and no extension — try as folder with index.html
       if (!response.ok && !filePath.includes('.')) {
-        const indexUrl = https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${filePath}/index.html;
+        const indexUrl = `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${filePath}/index.html`;
         const indexResponse = await fetch(indexUrl);
         if (indexResponse.ok) {
           const content = await indexResponse.arrayBuffer();
@@ -48,7 +48,7 @@ export default {
       }
 
       if (!response.ok) {
-        return new Response(File not found: , { status: 404 });
+        return new Response(`File not found: ${filePath}`, { status: 404 });
       }
 
       // Detect correct MIME type
@@ -93,7 +93,7 @@ export default {
       });
 
     } catch (err) {
-      return new Response(Error: , { status: 500 });
+      return new Response(`Error: ${err.message}`, { status: 500 });
     }
   }
 };

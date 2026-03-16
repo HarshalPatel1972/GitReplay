@@ -15,6 +15,7 @@ export default function RepoView() {
   const [commits, setCommits] = useState([]);
   const [selectedSha, setSelectedSha] = useState(sha || null);
   const [previewHtml, setPreviewHtml] = useState('');
+  const [previewType, setPreviewType] = useState('static');
   const [loadingCommits, setLoadingCommits] = useState(true);
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [error, setError] = useState(null);
@@ -33,12 +34,33 @@ export default function RepoView() {
     }
   }, [selectedSha]);
 
-  async function loadCommits() {
-    setLoadingCommits(true);
-    setError(null);
-
+  async function checkFile(owner, repo, sha, filePath) {
     try {
-      const cacheKey = `commits:${owner}/${repo}`;
+      const response = await fetch(
+        `https://raw.githubusercontent.com/${owner}/${repo}/${sha}/${filePath}`
+      );
+      return response.ok;
+    } catch {
+      return false;
+    }
+  }
+
+  async function detectRepoType(owner, repo, sha) {
+    const [hasIndex, hasPackageJson] = await Promise.all([
+      checkFile(owner, repo, sha, 'index.html'),
+      checkFile(owner, repo, sha, 'package.json')
+    ]);
+    if (!hasIndex && hasPackageJson) return 'framework';
+    if (!hasIndex) return 'no-html';
+    return 'static';
+  }
+
+  async function loadCommits() {
+    try {
+      setLoadingCommits(true);
+      setError(null);
+
+      const cacheKey = `repo_${owner}_${repo}`;
       let commitData = getCached(cacheKey);
 
       if (!commitData) {
@@ -66,8 +88,11 @@ export default function RepoView() {
 
   async function loadPreview(commitSha) {
     setLoadingPreview(true);
-    // Loading is faked here just to give a snappy UI feel 
-    // since the iframe and proxy handle the actual loading natively now
+    setPreviewType('static'); // Reset
+
+    const pType = await detectRepoType(owner, repo, commitSha);
+    setPreviewType(pType);
+    
     setTimeout(() => {
       setLoadingPreview(false);
     }, 300);
@@ -126,6 +151,7 @@ export default function RepoView() {
           html={previewHtml}
           loading={loadingPreview}
           error={error}
+          previewType={previewType}
           commit={currentCommit}
           owner={owner}
           repo={repo}

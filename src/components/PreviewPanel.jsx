@@ -12,6 +12,7 @@ const PROXY = 'http://localhost:8787';
 export default function PreviewPanel({
   loading,
   error,
+  previewType,
   commit,
   owner,
   repo,
@@ -60,7 +61,21 @@ export default function PreviewPanel({
           </div>
         )}
 
-        {previewUrl && !loading && !error && (
+        {previewType === 'framework' && !loading && !error && (
+          <div className="preview-error">
+            <div className="preview-error-title">Unsupported Framework</div>
+            <div className="preview-error-message">This looks like a framework repository. GitReplay currently only supports static HTML/CSS/JS repositories without build steps.</div>
+          </div>
+        )}
+
+        {previewType === 'no-html' && !loading && !error && (
+          <div className="preview-error">
+            <div className="preview-error-title">No index.html Found</div>
+            <div className="preview-error-message">This commit does not contain an index.html file to render.</div>
+          </div>
+        )}
+
+        {previewUrl && previewType === 'static' && !loading && !error && (
           <iframe
             key={previewUrl}
             src={previewUrl}
