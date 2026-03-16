@@ -1,78 +1,66 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRightIcon } from '@primer/octicons-react';
 import Header from '../components/Header';
-import { parseGitHubUrl } from '../utils/url';
 import './Landing.css';
 
 export default function Landing() {
-  const [input, setInput] = useState('');
+  const [url, setUrl] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
   function handleSubmit(e) {
     e.preventDefault();
-    const parsed = parseGitHubUrl(input);
+    setError('');
 
-    if (!parsed) {
-      setError('Please enter a valid GitHub repo URL or username/repo');
-      return;
+    if (!url.trim()) return;
+
+    let cleanUrl = url.trim().replace(/\/$/, '');
+    
+    // Auto-prepend https://github.com/ if they just pasted "owner/repo"
+    if (!cleanUrl.startsWith('http') && cleanUrl.includes('/')) {
+      cleanUrl = `https://github.com/${cleanUrl}`;
     }
 
-    navigate(`/${parsed.owner}/${parsed.repo}`);
+    try {
+      const parsed = new URL(cleanUrl);
+      if (parsed.hostname !== 'github.com') {
+        throw new Error('Please enter a valid github.com URL');
+      }
+
+      const parts = parsed.pathname.split('/').filter(Boolean);
+      if (parts.length < 2) {
+        throw new Error('URL must include both an owner and a repository');
+      }
+
+      const [owner, repo] = parts;
+      navigate(`/${owner}/${repo}`);
+
+    } catch (err) {
+      setError(err.message || 'Invalid URL format');
+    }
   }
 
   return (
-    <div className="landing">
+    <div className="landing-layout">
       <Header />
-
       <main className="landing-main">
-
-        {/* Heading */}
         <h1 className="landing-title">GitReplay</h1>
-        <p className="landing-subtitle">
-          Every version of your website.<br />
-          One click away.
-        </p>
-
-        {/* Input */}
-        <form className="landing-form" onSubmit={handleSubmit}>
-          <div className="landing-input-wrapper">
-            <input
-              className="landing-input"
-              type="text"
-              placeholder="github.com/username/repo"
-              value={input}
-              onChange={(e) => {
-                setInput(e.target.value);
-                setError('');
-              }}
-              autoFocus
-            />
-            <button className="landing-btn" type="submit">
-              <ArrowRightIcon size={16} />
-            </button>
-          </div>
-          {error && <p className="landing-error">{error}</p>}
+        <p className="landing-subtitle">Time-travel through any static GitHub repository.</p>
+        
+        <form onSubmit={handleSubmit} className="landing-form">
+          <input
+            type="text"
+            className="landing-input"
+            placeholder="paste github repo url..."
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            spellCheck="false"
+            autoComplete="off"
+            autoFocus
+          />
+          <button type="submit" className="landing-btn">Replay</button>
         </form>
-
-        {/* Example repos */}
-        <div className="landing-examples">
-          <span className="landing-examples-label">Try it with:</span>
-          {[
-            { owner: 'HarshalPatel1972', repo: 'Glance' },
-            { owner: 'HarshalPatel1972', repo: 'vibecheck' },
-          ].map(({ owner, repo }) => (
-            <button
-              key={repo}
-              className="landing-example-btn"
-              onClick={() => navigate(`/${owner}/${repo}`)}
-            >
-              {repo}
-            </button>
-          ))}
-        </div>
-
+        {error && <div className="landing-error">{error}</div>}
       </main>
     </div>
   );
