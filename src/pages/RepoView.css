@@ -1,12 +1,11 @@
 .repo-view {
-  height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  height: 100vh;
+  background: var(--c-canvas);
 }
-
 .repo-view-body {
-  flex: 1;
   display: flex;
-  overflow: hidden;
+  flex: 1;
+  overflow: hidden; /* This is critical so the sidebar and preview manage their own scrolling */
 }
