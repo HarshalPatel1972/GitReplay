@@ -1,5 +1,6 @@
 // components/ThemeToggle.jsx
 import { useEffect, useState } from 'react';
+import { MoonIcon, SunIcon } from '@primer/octicons-react';
 import './ThemeToggle.css';
 
 export default function ThemeToggle() {
@@ -14,7 +15,7 @@ export default function ThemeToggle() {
 
   return (
     <button className="theme-toggle" onClick={() => setTheme(t => t === 'light' ? 'dark' : 'light')}>
-      {theme === 'light' ? '🌙' : '☀️'}
+      {theme === 'light' ? <MoonIcon size={16} /> : <SunIcon size={16} />}
     </button>
   );
 }

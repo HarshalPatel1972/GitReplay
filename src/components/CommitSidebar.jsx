@@ -1,5 +1,6 @@
 // components/CommitSidebar.jsx
 import { useState, useEffect } from 'react';
+import { ArrowUpIcon, ArrowDownIcon } from '@primer/octicons-react';
 import CommitCard from './CommitCard';
 import LoadingState from './LoadingState';
 import './CommitSidebar.css';
@@ -33,7 +34,7 @@ export default function CommitSidebar({
 
       {showHint && (
         <div className="keyboard-hint">
-          Use ↑↓ arrow keys to browse commits
+          Use <ArrowUpIcon size={12} /><ArrowDownIcon size={12} /> arrow keys to browse commits
         </div>
       )}
 

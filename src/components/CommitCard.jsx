@@ -1,4 +1,5 @@
 // components/CommitCard.jsx
+import { GitCommitIcon } from '@primer/octicons-react';
 import { formatDate, getShortSha } from '../utils/url';
 import './CommitCard.css';
 
@@ -28,7 +29,9 @@ export default function CommitCard({ commit, isActive, onClick }) {
         <span className="commit-card-dot">·</span>
         <span className="commit-card-date">{date}</span>
       </div>
-      <div className="commit-card-sha">{sha}</div>
+      <div className="commit-card-sha">
+        <GitCommitIcon size={14} /> {sha}
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 // components/TokenModal.jsx
 import { useState, useEffect } from 'react';
+import { XIcon, LinkExternalIcon } from '@primer/octicons-react';
 import './TokenModal.css';
 
 export default function TokenModal({ onClose }) {
@@ -24,7 +25,7 @@ export default function TokenModal({ onClose }) {
   return (
     <div className="modal-overlay">
       <div className="modal-content">
-        <button className="modal-close" onClick={onClose}>×</button>
+        <button className="modal-close" onClick={onClose}><XIcon size={16} /></button>
         <h2 className="modal-title">GitHub Token</h2>
         <p className="modal-desc">
           Add a Personal Access Token to increase your API rate limit (5,000 req/hr) and access private repositories.
@@ -46,7 +47,7 @@ export default function TokenModal({ onClose }) {
 
         <div className="modal-actions">
           <a href="https://github.com/settings/tokens/new" target="_blank" rel="noreferrer" className="modal-link">
-            Create new token ↗
+            Create new token <LinkExternalIcon size={14} />
           </a>
           <button className="modal-save-btn" onClick={handleSave}>
             Save Target

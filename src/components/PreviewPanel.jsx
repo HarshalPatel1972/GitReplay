@@ -1,5 +1,6 @@
 // components/PreviewPanel.jsx
 import { useEffect, useRef, useState } from 'react';
+import { ShareIcon, ArrowLeftIcon, ArrowRightIcon } from '@primer/octicons-react';
 import { injectIntoIframe } from '../utils/render';
 import { formatDate, getShortSha } from '../utils/url';
 import LoadingState from './LoadingState';
@@ -17,7 +18,7 @@ export default function PreviewPanel({
   hasNext
 }) {
   const iframeRef = useRef(null);
-  const [shareText, setShareText] = useState('↗ Share');
+  const [shareText, setShareText] = useState('Share');
 
   useEffect(() => {
     if (iframeRef.current && html) {
@@ -31,7 +32,7 @@ export default function PreviewPanel({
   async function handleShare() {
     await navigator.clipboard.writeText(window.location.href);
     setShareText('Copied!');
-    setTimeout(() => setShareText('↗ Share'), 1500);
+    setTimeout(() => setShareText('Share'), 1500);
   }
 
   return (
@@ -73,7 +74,7 @@ export default function PreviewPanel({
             disabled={!hasPrev}
             title="Older commit"
           >
-            ← Older
+            <ArrowLeftIcon size={14} /> Older
           </button>
 
           <div className="preview-bar-info">
@@ -92,7 +93,7 @@ export default function PreviewPanel({
               onClick={handleShare}
               title="Copy shareable link"
             >
-              {shareText}
+              {shareText === 'Share' && <ShareIcon size={14} />} {shareText}
             </button>
 
             <button
@@ -101,7 +102,7 @@ export default function PreviewPanel({
               disabled={!hasNext}
               title="Newer commit"
             >
-              Newer →
+              Newer <ArrowRightIcon size={14} />
             </button>
           </div>
         </div>
