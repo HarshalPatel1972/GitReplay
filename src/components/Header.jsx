@@ -1,9 +1,25 @@
 // components/Header.jsx
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import ThemeToggle from './ThemeToggle';
+import TokenModal from './TokenModal';
 import './Header.css';
 
 export default function Header({ repoInfo }) {
+  const [showTokenModal, setShowTokenModal] = useState(false);
+  const [rateLimit, setRateLimit] = useState(null);
+
+  useEffect(() => {
+    // Basic polling interval to update rate limit
+    const interval = setInterval(() => {
+      if (window._rateLimitRemaining !== undefined) {
+        setRateLimit(window._rateLimitRemaining);
+      }
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <header className="header">
       <Link to="/" className="header-logo">
@@ -19,8 +35,18 @@ export default function Header({ repoInfo }) {
       )}
 
       <div className="header-actions">
+        {rateLimit !== null && rateLimit < 20 && (
+          <span className="rate-limit-warning">
+            {rateLimit} requests left
+          </span>
+        )}
+        <button className="header-token-btn" onClick={() => setShowTokenModal(true)} title="GitHub Token Settings">
+          🔑
+        </button>
         <ThemeToggle />
       </div>
+
+      {showTokenModal && <TokenModal onClose={() => setShowTokenModal(false)} />}
     </header>
   );
 }

@@ -1,0 +1,36 @@
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  max-width: 400px;
+}
+
+.error-icon {
+  font-size: 32px;
+}
+
+.error-message {
+  font-size: 14px;
+  color: var(--gr-danger);
+  line-height: 1.5;
+}
+
+.error-token-btn {
+  margin-top: 8px;
+  background: var(--gr-surface);
+  border: 1px solid var(--gr-border);
+  color: var(--gr-text);
+  padding: 8px 16px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  transition: all var(--t-fast);
+}
+
+.error-token-btn:hover {
+  background: var(--gr-raised);
+  border-color: var(--gr-amber);
+}
