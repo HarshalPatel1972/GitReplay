@@ -139,6 +139,9 @@ export default function RepoView() {
           loading={loadingPreview}
           error={error}
           commit={currentCommit}
+          owner={owner}
+          repo={repo}
+          currentSha={selectedSha}
           onPrev={() => navigateCommit(1)}
           onNext={() => navigateCommit(-1)}
           hasPrev={currentIndex < commits.length - 1}

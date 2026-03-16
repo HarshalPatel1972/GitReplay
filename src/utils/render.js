@@ -131,49 +131,40 @@ export async function resolveAndInlineAssets(html, owner, repo, sha) {
     (_, before, path, after) => `${before}${base}/${path.replace(/^\//, '')}${after}`
   );
 
-    // Step 4 — Replace any remaining relative href on anchor tags
-  // Replace ALL anchor tags — add onclick that prevents default navigation
-  // and optionally opens in new tab
-  html = html.replace(
-    /<a\s([^>]*?)href=["'](?!#|mailto:|tel:|javascript:)(.*?)["']([^>]*?)>/gi,
-    (match, before, href, after) => {
-      // If it's an external link — open in new tab
-      if (href.startsWith('http') || href.startsWith('//')) {
-        return `<a ${before}href="${href}"${after} target="_blank" rel="noopener">`;
-      }
-      // If it's an internal link — block navigation completely
-      // Store the original href as data attribute for reference
-      return `<a ${before}href="#"${after} data-original-href="${href}" onclick="event.preventDefault(); return false;">`;
-    }
-  );
-
-  // Step 5 — Replace any video/audio sources
+    // Step 4 — Replace any video/audio sources
   html = html.replace(
     /(<source[^>]+src=["'])(?!https?:\/\/|\/\/|data:)([^"']+)(["'])/gi,
     (_, before, path, after) => `${before}${base}/${path.replace(/^\//, '')}${after}`
   );
 
-  // In resolveAndInlineAssets — append this script at the end of html
   const interceptScript = `
 <script>
-  // GitReplay: intercept all link clicks to prevent iframe navigation
   document.addEventListener('click', function(e) {
     const link = e.target.closest('a');
     if (!link) return;
+
     const href = link.getAttribute('href');
-    if (!href || href === '#') return;
-    // Allow external links to open in new tab
-    if (href.startsWith('http') || href.startsWith('//')) {
+    if (!href) return;
+
+    // 1. Hash links — allow completely, scroll normally
+    if (href.startsWith('#')) return;
+
+    // 2. External links — open in new tab
+    if (href.startsWith('http') || href.startsWith('//') || href.startsWith('mailto:')) {
       e.preventDefault();
       window.open(href, '_blank', 'noopener');
       return;
     }
-    // Block all internal navigation completely
+
+    // 3. Internal HTML file links — tell GitReplay to load this file
     e.preventDefault();
-    e.stopPropagation();
+    window.parent.postMessage({
+      type: 'GITREPLAY_NAVIGATE',
+      href: href
+    }, '*');
   }, true);
 
-  // Also prevent form submissions from navigating
+  // Prevent form submissions from navigating
   document.addEventListener('submit', function(e) {
     e.preventDefault();
   }, true);
@@ -236,5 +227,7 @@ export function injectIntoIframe(iframe, html) {
     iframe.onload = () => URL.revokeObjectURL(url);
   }
 }
+
+
 
 

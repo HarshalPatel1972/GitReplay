@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ShareIcon, ArrowLeftIcon, ArrowRightIcon } from '@primer/octicons-react';
 import { formatDate, getShortSha } from '../utils/url';
+import { getRawFile } from '../utils/github';
+import { resolveAndInlineAssets, injectIntoIframe } from '../utils/render';
 import LoadingState from './LoadingState';
 import ErrorState from './ErrorState';
 import './PreviewPanel.css';
@@ -11,6 +13,9 @@ export default function PreviewPanel({
   loading,
   error,
   commit,
+  owner,
+  repo,
+  currentSha,
   onPrev,
   onNext,
   hasPrev,
@@ -43,6 +48,34 @@ export default function PreviewPanel({
     }
   }, [html]);
 
+  useEffect(() => {
+    async function handleIframeNavigation(event) {
+      if (event.data?.type !== 'GITREPLAY_NAVIGATE') return;
+
+      const href = event.data.href;
+
+      // Clean up the path
+      const cleanPath = href
+        .replace(/^\//, '')     // remove leading slash
+        .replace(/\?.*$/, '')   // remove query string
+        .replace(/#.*$/, '');   // remove hash
+
+      if (!cleanPath || !cleanPath.endsWith('.html')) return;
+
+      // Fetch and render the new HTML file at the same commit
+      try {
+        const newHtml = await getRawFile(owner, repo, currentSha, cleanPath);
+        const resolved = await resolveAndInlineAssets(newHtml, owner, repo, currentSha);
+        injectIntoIframe(iframeRef.current, resolved);
+      } catch (err) {
+        console.log('Could not load internal page:', cleanPath);
+      }
+    }
+
+    window.addEventListener('message', handleIframeNavigation);
+    return () => window.removeEventListener('message', handleIframeNavigation);
+  }, [owner, repo, currentSha]);
+
   async function handleShare() {
     await navigator.clipboard.writeText(window.location.href);
     setShareText('Copied!');
@@ -70,7 +103,7 @@ export default function PreviewPanel({
           ref={iframeRef}
           className="preview-iframe"
           title="Website preview"
-          sandbox="allow-scripts allow-forms allow-popups"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
           referrerPolicy="no-referrer"
           onLoad={(e) => {
             if (e.target.classList) {
