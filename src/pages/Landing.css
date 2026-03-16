@@ -1,6 +1,6 @@
-// pages/Landing.css
 .landing {
-  height: 100vh;
+  min-height: 100vh;
+  background: var(--c-canvas);
   display: flex;
   flex-direction: column;
 }
@@ -11,109 +11,107 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  padding: 24px;
-}
-
-.landing-logo {
-  font-size: 48px;
-  color: var(--gr-accent);
-  line-height: 1;
+  gap: 12px;
+  padding: 40px 24px;
 }
 
 .landing-title {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--c-text-primary);
+  letter-spacing: -0.01em;
+  /* No decorative font — GitHub uses system fonts for everything */
   font-family: var(--font-ui);
-  font-size: 42px;
-  font-weight: 400;
-  color: var(--gr-text);
-  letter-spacing: -0.02em;
 }
 
 .landing-subtitle {
   font-size: 16px;
-  color: var(--gr-text-mid);
+  color: var(--c-text-secondary);
   text-align: center;
-  line-height: 1.6;
+  line-height: 1.5;
+  margin-bottom: 8px;
 }
 
-.landing-form {
-  width: 100%;
-  max-width: 460px;
-  margin-top: 8px;
-}
-
+/* Input — matches GitHub's search box */
 .landing-input-wrapper {
   display: flex;
-  border: 1px solid var(--gr-border);
-  border-radius: var(--r-lg);
+  width: 100%;
+  max-width: 440px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-canvas);
   overflow: hidden;
-  background: var(--gr-surface);
-  transition: border-color var(--t-fast);
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
 }
 
 .landing-input-wrapper:focus-within {
-  border-color: var(--gr-accent);
-  box-shadow: 0 0 0 3px var(--gr-accent-soft);
+  border-color: var(--c-accent-emphasis);
+  box-shadow: 0 0 0 3px rgba(9,105,218,0.3);
+  outline: none;
 }
 
 .landing-input {
   flex: 1;
-  padding: 12px 16px;
+  padding: 5px 12px;
+  height: 32px;
   background: transparent;
   border: none;
   outline: none;
-  color: var(--gr-text);
   font-size: 14px;
+  color: var(--c-text-primary);
+  font-family: var(--font-ui);
 }
 
 .landing-input::placeholder {
-  color: var(--gr-text-dim);
+  color: var(--c-text-disabled);
 }
 
 .landing-btn {
-  padding: 12px 20px;
-  background: var(--gr-accent);
+  height: 32px;
+  padding: 0 12px;
+  background: var(--c-btn-primary-bg);
   border: none;
-  color: white;
-  font-size: 18px;
+  border-left: 1px solid var(--c-border);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
   transition: background var(--t-fast);
+  font-family: var(--font-ui);
 }
 
 .landing-btn:hover {
-  background: var(--gr-accent-soft);
+  background: var(--c-btn-primary-hover);
 }
 
-.landing-error {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--gr-danger);
-  padding-left: 4px;
-}
-
+/* Example buttons — GitHub tag style */
 .landing-examples {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .landing-examples-label {
   font-size: 12px;
-  color: var(--gr-text-dim);
+  color: var(--c-text-secondary);
 }
 
 .landing-example-btn {
-  background: none;
-  border: 1px solid var(--gr-border);
+  background: var(--c-btn-bg);
+  border: 1px solid var(--c-btn-border);
   border-radius: var(--r-pill);
-  padding: 4px 12px;
+  padding: 2px 10px;
   font-size: 12px;
-  color: var(--gr-text-mid);
-  transition: all var(--t-fast);
+  color: var(--c-text-secondary);
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast),
+              border-color var(--t-fast);
+  font-family: var(--font-ui);
 }
 
 .landing-example-btn:hover {
-  border-color: var(--gr-accent);
-  color: var(--gr-accent);
-  background: var(--gr-accent-soft);
+  background: var(--c-btn-hover-bg);
+  color: var(--c-text-primary);
+  border-color: var(--c-border);
 }
