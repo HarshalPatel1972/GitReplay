@@ -1,7 +1,6 @@
 // components/PreviewPanel.jsx
 import { useEffect, useRef, useState } from 'react';
 import { ShareIcon, ArrowLeftIcon, ArrowRightIcon } from '@primer/octicons-react';
-import { injectIntoIframe } from '../utils/render';
 import { formatDate, getShortSha } from '../utils/url';
 import LoadingState from './LoadingState';
 import ErrorState from './ErrorState';
@@ -21,11 +20,26 @@ export default function PreviewPanel({
   const [shareText, setShareText] = useState('Share');
 
   useEffect(() => {
-    if (iframeRef.current && html) {
+    if (iframeRef.current && html && html.length > 0) {
       if (iframeRef.current.classList) {
         iframeRef.current.classList.add('loading');
       }
-      injectIntoIframe(iframeRef.current, html);
+
+      if (html.length < 2 * 1024 * 1024) {
+        iframeRef.current.removeAttribute('src'); // clear src just in case
+        iframeRef.current.srcdoc = html;
+      } else {
+        const blob = new Blob([html], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        iframeRef.current.removeAttribute('srcdoc'); // clear srcdoc just in case
+        iframeRef.current.src = url;
+        iframeRef.current.onload = (e) => {
+          URL.revokeObjectURL(url);
+          if (e.target.classList) {
+            e.target.classList.remove('loading');
+          }
+        };
+      }
     }
   }, [html]);
 
@@ -56,7 +70,8 @@ export default function PreviewPanel({
           ref={iframeRef}
           className="preview-iframe"
           title="Website preview"
-          sandbox="allow-scripts allow-same-origin"
+          sandbox="allow-scripts allow-same-origin allow-forms"
+          referrerPolicy="no-referrer"
           onLoad={(e) => {
             if (e.target.classList) {
               e.target.classList.remove('loading');
