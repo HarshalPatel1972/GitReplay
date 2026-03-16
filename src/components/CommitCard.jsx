@@ -14,16 +14,18 @@ function escapeHtml(str) {
 
 export default function CommitCard({ commit, isActive, onClick }) {
   const message = commit.commit.message.split('\n')[0]; // first line only
+  
+  // React auto-escapes string content so we don't need manual escapeHtml
   const author = commit.commit.author.name;
   const date = formatDate(commit.commit.author.date);
   const sha = getShortSha(commit.sha);
 
   return (
     <div
-      className={`commit-card ${isActive ? 'commit-card--active' : ''}`}
+      className={`commit-card ${isActive ? 'commit-card--active' : ''}`}        
       onClick={onClick}
     >
-      <div className="commit-card-message">{escapeHtml(message)}</div>
+      <div className="commit-card-message">{message}</div>
       <div className="commit-card-meta">
         <span className="commit-card-author">{author}</span>
         <span className="commit-card-dot">·</span>
