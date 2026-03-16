@@ -1,8 +1,6 @@
-// components/CommitSidebar.jsx
-import { useState, useEffect } from 'react';
-import { ArrowUpIcon, ArrowDownIcon } from '@primer/octicons-react';
+import { useEffect, useRef } from 'react';
+import { GitCommitIcon } from '@primer/octicons-react';
 import CommitCard from './CommitCard';
-import LoadingState from './LoadingState';
 import './CommitSidebar.css';
 
 export default function CommitSidebar({
@@ -11,50 +9,45 @@ export default function CommitSidebar({
   onSelectCommit,
   loading
 }) {
-  const [showHint, setShowHint] = useState(false);
+  const activeRef = useRef(null);
 
+  // Auto-scroll to active commit on mount
   useEffect(() => {
-    const hintSeen = localStorage.getItem('gr_keyboard_hint_seen');
-    if (!hintSeen && commits.length > 0 && !loading) {
-      setShowHint(true);
-      setTimeout(() => {
-        setShowHint(false);
-        localStorage.setItem('gr_keyboard_hint_seen', 'true');
-      }, 5000);
+    if (activeRef.current) {
+      activeRef.current.scrollIntoView({ behavior: 'auto', block: 'center' });
     }
-  }, [commits, loading]);
+  }, [loading]); // Only run once when loaded
 
   return (
-    <aside className="commit-sidebar">
-
-      <div className="commit-sidebar-header">
-        <span className="commit-sidebar-title">Commits</span>
-        <span className="commit-sidebar-count">{commits.length}</span>
+    <aside className="sidebar-container">
+      <div className="sidebar-header">
+        <GitCommitIcon size={16} />
+        <span>Commits</span>
+        <span className="sidebar-count">{commits.length}</span>
       </div>
-
-      {showHint && (
-        <div className="keyboard-hint">
-          Use <ArrowUpIcon size={12} /><ArrowDownIcon size={12} /> arrow keys to browse commits
-        </div>
-      )}
-
-      <div className="commit-sidebar-list">
+      <div className="sidebar-list">
         {loading ? (
-          <LoadingState message="Loading commits..." />
+          <div className="sidebar-message">Loading commits...</div>
         ) : commits.length === 0 ? (
-          <div className="commit-sidebar-empty">No commits found</div>
+          <div className="sidebar-message">No commits found</div>
         ) : (
-          commits.map((commit) => (
-            <CommitCard
-              key={commit.sha}
-              commit={commit}
-              isActive={commit.sha === selectedSha}
-              onClick={() => onSelectCommit(commit.sha)}
-            />
-          ))
+          commits.map((commit) => {
+            const isActive = commit.sha === selectedSha;
+            return (
+              <div 
+                key={commit.sha} 
+                ref={isActive ? activeRef : null}
+              >
+                <CommitCard
+                  commit={commit}
+                  isActive={isActive}
+                  onClick={() => onSelectCommit(commit.sha)}
+                />
+              </div>
+            );
+          })
         )}
       </div>
-
     </aside>
   );
 }
