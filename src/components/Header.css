@@ -1,66 +1,40 @@
-.header {
-  height: 48px;
+.global-header {
+  height: 56px;
   background: var(--c-header-bg);
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid var(--c-border);
   display: flex;
   align-items: center;
   padding: 0 16px;
-  gap: 16px;
+  gap: 8px;
 }
-
-.header-logo-mark {
-  color: var(--c-header-logo);
+.header-logo {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  color: var(--c-text);
+  text-decoration: none;
   font-weight: 600;
+  font-size: 14px;
+}
+.header-logo:hover {
+  color: rgba(255,255,255,0.7);
+}
+.header-repo-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+}
+.header-slash {
+  color: var(--c-text-muted);
+}
+.header-link {
+  color: var(--c-accent);
   text-decoration: none;
 }
-
-.header-logo-mark svg {
-  width: 16px;
-  height: 16px;
-  fill: var(--c-header-logo);
+.header-link:hover {
+  text-decoration: underline;
 }
-
-.header-repo-info {
-  flex: 1;
-  font-size: 14px;
-  color: rgba(240,246,252,0.7);
-}
-
-.header-repo-info span.owner {
-  color: rgba(240,246,252,0.5);
-}
-
-.header-repo-info span.repo {
-  color: rgba(240,246,252,0.9);
+.header-repo-name {
   font-weight: 600;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Theme toggle — small icon button in header */
-.header-btn {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--r-md);
-  color: rgba(240,246,252,0.7);
-  width: 28px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background var(--t-fast), color var(--t-fast);
-}
-
-.header-btn:hover {
-  background: rgba(255,255,255,0.15);
-  color: #f0f6fc;
 }
