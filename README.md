@@ -1,16 +1,46 @@
-# React + Vite
+# ◈ GitReplay
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> Every version of your website. One click away.
 
-Currently, two official plugins are available:
+GitReplay lets you browse your GitHub repository's commit history
+and preview your website at any version — instantly, visually,
+without touching the terminal.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How it works
 
-## React Compiler
+1. Paste any GitHub repo URL
+2. See your full commit history on the left
+3. Click any commit — the website appears on the right
+4. Share a link to any specific version
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Try it
 
-## Expanding the ESLint configuration
+[gitreplay.app](https://gitreplay.app)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Or try with any static HTML/CSS/JS repository.
+
+## Local development
+
+```bash
+npm install
+npm run dev
+```
+
+## GitHub Token
+
+For private repos or higher rate limits:
+Settings → Add GitHub Token
+
+## What repos work?
+
+GitReplay previews static HTML/CSS/JS websites.
+React, Vue, and Next.js repos require a build step
+and cannot be previewed directly.
+
+## Part of the family
+
+Glance · Eyes On · VibeCheck · Found It · GitReplay
+
+## License
+
+MIT
