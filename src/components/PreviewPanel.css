@@ -1,0 +1,114 @@
+.preview-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--gr-bg);
+}
+
+.preview-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+  background: white;
+  transition: opacity var(--t-normal);
+}
+
+.preview-iframe.loading {
+  opacity: 0;
+}
+
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gr-bg);
+  z-index: 10;
+}
+
+.preview-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  background: var(--gr-surface);
+  border-top: 1px solid var(--gr-border);
+  flex-shrink: 0;
+}
+
+.preview-bar-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.preview-bar-message {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gr-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.preview-bar-meta {
+  font-size: 10px;
+  color: var(--gr-text-dim);
+  font-family: var(--font-mono);
+}
+
+.preview-nav-btn {
+  background: none;
+  border: 1px solid var(--gr-border);
+  border-radius: var(--r-sm);
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--gr-text-mid);
+  flex-shrink: 0;
+  transition: all var(--t-fast);
+}
+
+.preview-nav-btn:hover:not(:disabled) {
+  border-color: var(--gr-amber);
+  color: var(--gr-amber);
+}
+
+.preview-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.preview-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.preview-share-btn {
+  background: var(--gr-amber-subtle);
+  border: 1px solid var(--gr-amber);
+  border-radius: var(--r-sm);
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--gr-amber);
+  transition: all var(--t-fast);
+}
+
+.preview-share-btn:hover {
+  background: var(--gr-amber);
+  color: white;
+}
