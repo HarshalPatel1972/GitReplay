@@ -1,0 +1,53 @@
+/* styles/design-system.css */
+:root {
+  /* Light mode (default) */
+  --gr-bg:           #FAF8F5;
+  --gr-surface:      #F5F2EE;
+  --gr-raised:       #EEEAE4;
+  --gr-border:       #E0DDD8;
+  --gr-border-soft:  rgba(0,0,0,0.06);
+
+  --gr-text:         #2C2825;
+  --gr-text-mid:     #7A746E;
+  --gr-text-dim:     #B5AFA8;
+
+  --gr-amber:        #E8922A;
+  --gr-amber-soft:   #F5A94E;
+  --gr-amber-subtle: rgba(232,146,42,0.10);
+  --gr-amber-glow:   rgba(232,146,42,0.20);
+
+  --gr-success:      #4A9B6F;
+  --gr-danger:       #C94F3A;
+
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-ui:      'Inter', system-ui, sans-serif;
+  --font-mono:    'Geist Mono', 'Fira Code', monospace;
+
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   14px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.10);
+
+  --t-fast:   120ms ease;
+  --t-normal: 200ms ease;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+  --gr-bg:           #1A1714;
+  --gr-surface:      #211E1A;
+  --gr-raised:       #2A2620;
+  --gr-border:       #38332C;
+  --gr-border-soft:  rgba(255,255,255,0.06);
+
+  --gr-text:         #F0EBE3;
+  --gr-text-mid:     #8C8278;
+  --gr-text-dim:     #4A453F;
+
+  /* Amber accent stays the same in both modes */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+}
