@@ -82,8 +82,8 @@
 }
 
 .preview-nav-btn:hover:not(:disabled) {
-  border-color: var(--gr-amber);
-  color: var(--gr-amber);
+  border-color: var(--gr-accent);
+  color: var(--gr-accent);
 }
 
 .preview-nav-btn:disabled {
@@ -99,16 +99,16 @@
 }
 
 .preview-share-btn {
-  background: var(--gr-amber-subtle);
-  border: 1px solid var(--gr-amber);
+  background: var(--gr-accent-soft);
+  border: 1px solid var(--gr-accent);
   border-radius: var(--r-sm);
   padding: 4px 10px;
   font-size: 12px;
-  color: var(--gr-amber);
+  color: var(--gr-accent);
   transition: all var(--t-fast);
 }
 
 .preview-share-btn:hover {
-  background: var(--gr-amber);
+  background: var(--gr-accent);
   color: white;
 }

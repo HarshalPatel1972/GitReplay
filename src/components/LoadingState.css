@@ -10,7 +10,7 @@
 .loading-dot {
   width: 12px;
   height: 12px;
-  background-color: var(--gr-amber);
+  background-color: var(--gr-accent);
   border-radius: 50%;
   animation: pulse 1.5s infinite ease-in-out;
 }

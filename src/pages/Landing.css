@@ -17,12 +17,12 @@
 
 .landing-logo {
   font-size: 48px;
-  color: var(--gr-amber);
+  color: var(--gr-accent);
   line-height: 1;
 }
 
 .landing-title {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 42px;
   font-weight: 400;
   color: var(--gr-text);
@@ -52,8 +52,8 @@
 }
 
 .landing-input-wrapper:focus-within {
-  border-color: var(--gr-amber);
-  box-shadow: 0 0 0 3px var(--gr-amber-subtle);
+  border-color: var(--gr-accent);
+  box-shadow: 0 0 0 3px var(--gr-accent-soft);
 }
 
 .landing-input {
@@ -72,7 +72,7 @@
 
 .landing-btn {
   padding: 12px 20px;
-  background: var(--gr-amber);
+  background: var(--gr-accent);
   border: none;
   color: white;
   font-size: 18px;
@@ -80,7 +80,7 @@
 }
 
 .landing-btn:hover {
-  background: var(--gr-amber-soft);
+  background: var(--gr-accent-soft);
 }
 
 .landing-error {
@@ -113,7 +113,7 @@
 }
 
 .landing-example-btn:hover {
-  border-color: var(--gr-amber);
-  color: var(--gr-amber);
-  background: var(--gr-amber-subtle);
+  border-color: var(--gr-accent);
+  color: var(--gr-accent);
+  background: var(--gr-accent-soft);
 }

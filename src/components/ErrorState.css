@@ -32,5 +32,5 @@
 
 .error-token-btn:hover {
   background: var(--gr-raised);
-  border-color: var(--gr-amber);
+  border-color: var(--gr-accent);
 }

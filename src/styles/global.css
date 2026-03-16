@@ -30,7 +30,7 @@ input {
 }
 
 a {
-  color: var(--gr-amber);
+  color: var(--gr-accent);
   text-decoration: none;
 }
 

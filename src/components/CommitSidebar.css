@@ -38,9 +38,9 @@
   padding: 12px;
   margin: 12px;
   font-size: 12px;
-  background: var(--gr-amber-subtle);
-  color: var(--gr-amber);
-  border: 1px solid var(--gr-amber);
+  background: var(--gr-accent-soft);
+  color: var(--gr-accent);
+  border: 1px solid var(--gr-accent);
   border-radius: var(--r-sm);
   text-align: center;
   flex-shrink: 0;

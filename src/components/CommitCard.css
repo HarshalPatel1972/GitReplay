@@ -11,8 +11,8 @@
 }
 
 .commit-card--active {
-  background: var(--gr-amber-subtle);
-  border-left-color: var(--gr-amber);
+  background: var(--gr-accent-soft);
+  border-left-color: var(--gr-accent);
 }
 
 .commit-card--active .commit-card-message {

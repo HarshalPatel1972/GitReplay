@@ -82,11 +82,11 @@
 }
 
 .modal-link:hover {
-  color: var(--gr-amber);
+  color: var(--gr-accent);
 }
 
 .modal-save-btn {
-  background: var(--gr-amber);
+  background: var(--gr-accent);
   color: white;
   border: none;
   padding: 8px 16px;
@@ -96,5 +96,5 @@
 }
 
 .modal-save-btn:hover {
-  background: var(--gr-amber-soft);
+  background: var(--gr-accent-soft);
 }

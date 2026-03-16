@@ -1,31 +1,29 @@
 /* styles/design-system.css */
 :root {
-  /* Light mode (default) */
-  --gr-bg:           #FAF8F5;
-  --gr-surface:      #F5F2EE;
-  --gr-raised:       #EEEAE4;
-  --gr-border:       #E0DDD8;
-  --gr-border-soft:  rgba(0,0,0,0.06);
+  /* GitHub Light mode (default) */
+  --gr-bg:          #ffffff;   /* GitHub page background */
+  --gr-surface:     #f6f8fa;   /* GitHub gray surface */
+  --gr-raised:      #eaeef2;   /* GitHub raised elements */
+  --gr-border:      #d0d7de;   /* GitHub border color */
+  --gr-border-soft: rgba(0,0,0,0.06); /* Keeping a soft border if used */
 
-  --gr-text:         #2C2825;
-  --gr-text-mid:     #7A746E;
-  --gr-text-dim:     #B5AFA8;
+  --gr-text:        #1f2328;   /* GitHub primary text */
+  --gr-text-mid:    #636c76;   /* GitHub secondary text */
+  --gr-text-dim:    #9198a1;   /* GitHub muted text */
+  
+  --gr-accent:      #0969da;   /* GitHub blue   links, buttons */
+  --gr-accent-soft: #dbeafe;   /* GitHub blue subtle */
+  --gr-success:     #1a7f37;   /* GitHub green */
+  --gr-danger:      #d1242f;   /* GitHub red */
+  --gr-attention:   #9a6700;   /* GitHub yellow/amber */
 
-  --gr-amber:        #E8922A;
-  --gr-amber-soft:   #F5A94E;
-  --gr-amber-subtle: rgba(232,146,42,0.10);
-  --gr-amber-glow:   rgba(232,146,42,0.20);
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --gr-success:      #4A9B6F;
-  --gr-danger:       #C94F3A;
-
-  --font-display: 'Instrument Serif', Georgia, serif;
-  --font-ui:      'Inter', system-ui, sans-serif;
-  --font-mono:    'Geist Mono', 'Fira Code', monospace;
-
-  --r-sm:   6px;
-  --r-md:   10px;
-  --r-lg:   14px;
+  --r-sm:   3px;
+  --r-md:   6px;
+  --r-lg:   8px;
+  --r-xl:  12px;
   --r-pill: 999px;
 
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
@@ -35,19 +33,24 @@
   --t-normal: 200ms ease;
 }
 
-/* Dark mode */
+/* GitHub Dark mode */
 [data-theme="dark"] {
-  --gr-bg:           #1A1714;
-  --gr-surface:      #211E1A;
-  --gr-raised:       #2A2620;
-  --gr-border:       #38332C;
-  --gr-border-soft:  rgba(255,255,255,0.06);
+  --gr-bg:          #0d1117;   /* GitHub dark background */
+  --gr-surface:     #161b22;   /* GitHub dark surface */
+  --gr-raised:      #21262d;   /* GitHub dark raised */
+  --gr-border:      #30363d;   /* GitHub dark border */
+  --gr-border-soft: rgba(255,255,255,0.06);
 
-  --gr-text:         #F0EBE3;
-  --gr-text-mid:     #8C8278;
-  --gr-text-dim:     #4A453F;
+  --gr-text:        #e6edf3;   /* GitHub dark primary text */
+  --gr-text-mid:    #8d96a0;   /* GitHub dark secondary */
+  --gr-text-dim:    #484f58;   /* GitHub dark muted */
+  
+  --gr-accent:      #2f81f7;   /* GitHub dark blue */
+  --gr-accent-soft: #121d2f;   /* GitHub dark blue subtle */
+  --gr-success:     #3fb950;   /* GitHub dark green */
+  --gr-danger:      #f85149;   /* GitHub dark red */
+  --gr-attention:   #d29922;   /* GitHub dark amber */
 
-  /* Amber accent stays the same in both modes */
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
   --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
 }
